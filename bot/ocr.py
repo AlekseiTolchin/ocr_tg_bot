@@ -9,6 +9,9 @@ logger = logging.getLogger(__name__)
 
 
 async def send_request_to_yandex_ocr(image_base64: str) -> dict:
+    """
+    Отправить изображение в OCR API Yandex.
+    """
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {settings.IAM_TOKEN}',
@@ -28,6 +31,9 @@ async def send_request_to_yandex_ocr(image_base64: str) -> dict:
 
 
 def parse_ocr_result(result: dict) -> Optional[dict]:
+    """
+    Извлечь поля паспорта из результата OCR.
+    """
     try:
         entities = result['result']['textAnnotation'].get('entities', [])
         entity_map = {entity.get('name'): entity.get('text', '') for entity in entities}
