@@ -1,10 +1,17 @@
 import asyncio
+import logging
 
 from aiogram import Bot, Dispatcher
 
 from bot.handlers import router
 from bot.config import settings
-from bot.utils import logger
+
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 
 
 async def main():
