@@ -15,6 +15,7 @@ async def send_request_to_yandex_ocr(image_base64: str) -> dict:
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {settings.IAM_TOKEN}',
+        'x-folder-id': settings.FOLDER_ID,
         'x-data-logging-enabled': 'true',
     }
     data = {
